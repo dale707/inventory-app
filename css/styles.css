@@ -237,44 +237,12 @@ dialog.sheet {
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* Vendor split view (Inventory, History): vendor list on the left, its items on the right.
-   On narrow screens the vendor list becomes a scrolling row of chips above the list. */
+/* Vendor dropdown at the top of Inventory, History and Vendor tabs */
 :root { --topbar-h: calc(env(safe-area-inset-top) + 60px); }
-.view.split.active { display: grid; grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); gap: 16px; align-items: start; }
 .pane { min-width: 0; }
 .pane-title { margin: 0 0 8px 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .pane-title:empty { display: none; }
-.vendor-pane {
-  position: sticky; top: var(--topbar-h);
-  max-height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - env(safe-area-inset-bottom) - 16px);
-  overflow-y: auto; margin-top: 4px;
-  background: var(--surface); border-radius: var(--radius);
-}
-.vendor-pane:empty { display: none; }
-.vendor {
-  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 14px;
-  border: 0; border-radius: 0; background: none; text-align: left;
-}
-.vendor + .vendor { border-top: 1px solid var(--border); }
-.vendor span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vendor b { color: var(--muted); font-size: 13px; font-weight: 500; }
-.vendor.special span { font-style: italic; }
-.vendor.active { background: var(--accent); color: var(--accent-text); }
-.vendor.active b { color: inherit; }
-
-@media (max-width: 699px) {
-  .view.split.active { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .vendor-pane {
-    position: static; max-height: none; display: flex; gap: 8px; overflow-x: auto;
-    margin: 4px 0 8px; padding-bottom: 4px; background: none; border-radius: 0;
-  }
-  .vendor, .vendor + .vendor {
-    width: auto; flex-shrink: 0; min-height: 36px; padding: 0 14px;
-    border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
-  }
-  .vendor span { overflow: visible; }
-  .vendor.active { background: var(--accent); border-color: var(--accent); }
-}
+.toolbar select.vendor-select { flex: 1; max-width: none; font-weight: 600; }
 
 /* Place-order vendor assignment */
 dialog.wide { width: min(600px, calc(100% - 32px)); }
@@ -298,14 +266,21 @@ dialog select {
 .detail-label { margin-right: 4px; color: var(--muted); font-size: 12px; }
 .remarks { font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 #inventory-list .row-sub { white-space: normal; }
-.toolbar select { max-width: 30%; }
+.toolbar select { flex: 1; max-width: none; }
+
+/* Inventory rows: larger photo, Name1 wraps in full, ID at the bottom, Add / stepper below */
+.inv-row { align-items: flex-start; padding: 10px 12px; }
+.inv-row .thumb { width: 72px; height: 72px; }
+.row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.inv-row .row-title { white-space: normal; overflow-wrap: anywhere; }
+.row-code { margin-top: 2px; }
+.row-foot { display: flex; justify-content: flex-end; }
 
 /* Photo picker in the item dialog */
 .photo-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 @media (max-width: 699px) {
   .toolbar { flex-wrap: wrap; }
   .toolbar input { flex-basis: 100%; }
-  .toolbar select { flex: 1; max-width: none; }
 }
 
 /* "No More" items: red row + a tag, so it isn't signalled by colour alone */
@@ -320,13 +295,11 @@ dialog label.check input { width: 22px; height: 22px; margin: 0; padding: 0; acc
 
 /* Vendors tab: details form on the right */
 .form-card { padding: 16px; background: var(--surface); border-radius: var(--radius); }
-.vendor.no-details span { font-style: italic; opacity: .75; }
 .field-label { margin-bottom: 4px; font-size: 14px; color: var(--muted); }
 .vendor-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
 .vendor-photo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .vendor-photo .photo-preview { width: 100%; height: auto; aspect-ratio: 1; }
 .vendor-photo .btn { width: 100%; padding: 0 6px; white-space: nowrap; }
-.pane-empty { margin: 0; padding: 14px; color: var(--muted); font-size: 14px; }
 
 /* Edit lists dialog (Brand, Category, Order Unit) */
 .option-list { list-style: none; margin: 0 0 12px; padding: 0; max-height: 45dvh; overflow-y: auto; }

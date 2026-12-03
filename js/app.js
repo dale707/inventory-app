@@ -88,15 +88,13 @@ function itemText(code, name1, name2, meta) {
     ${meta ? `<span class="row-sub2">${meta}</span>` : ''}`;
 }
 
-// Left-pane vendor list. groups: [{ key, count }]. Returns the key that is actually shown
+// Vendor dropdown. groups: [{ key, count }]. Returns the key that is actually shown
 // (falls back to All when the remembered vendor no longer exists).
 function renderVendorPane(el, groups, current) {
   const key = groups.some((g) => g.key === current) ? current : ALL;
-  el.innerHTML = groups.map((g) => `
-    <button class="vendor${g.key === key ? ' active' : ''}${g.key === ALL || g.key === NONE ? ' special' : ''}"
-      data-vendor="${esc(g.key)}" aria-pressed="${g.key === key}">
-      <span>${esc(vendorLabel(g.key))}</span><b>${fmtQty(g.count)}</b>
-    </button>`).join('');
+  el.innerHTML = groups.map((g) =>
+    `<option value="${esc(g.key)}">${esc(g.key === ALL ? 'All vendors' : vendorLabel(g.key))} (${fmtQty(g.count)})</option>`).join('');
+  el.value = key;
   return key;
 }
 
@@ -153,14 +151,18 @@ function renderInventory() {
   } else if (!shown.length) {
     list.innerHTML = emptyState('No matches', 'Try a different vendor, search or category.');
   } else {
+    // Name1 wraps in full; the ID tag sits at the bottom, with Add / the stepper below it.
     list.innerHTML = shown.map((i) => `
-      <li class="row${i.noMore ? ' no-more' : ''}" data-id="${esc(i.id)}">
+      <li class="row inv-row${i.noMore ? ' no-more' : ''}" data-id="${esc(i.id)}">
         ${thumb(i)}
-        <button class="row-main" data-action="edit">
-          ${itemText(i.code, i.name1, i.name2, '')}
-          ${itemDetails(i, vendor === ALL)}
-        </button>
-        ${stepper(selected[i.id] || 0)}
+        <div class="row-body">
+          <button class="row-main" data-action="edit">
+            ${itemText('', i.name1, i.name2, '')}
+            ${itemDetails(i, vendor === ALL)}
+            ${i.code ? `<span class="row-code"><span class="row-id">${esc(i.code)}</span></span>` : ''}
+          </button>
+          <div class="row-foot">${stepper(selected[i.id] || 0)}</div>
+        </div>
       </li>`).join('');
   }
 }
@@ -384,15 +386,10 @@ function renderVendors() {
     view.vendorKey = entries[0]?.key ?? NEW_KEY;
   }
   const entry = entries.find((e) => e.key === view.vendorKey);
-  const q = $('#vendor-search').value.trim().toLowerCase();
-  const shown = !q ? entries : entries.filter((e) =>
-    [e.name, ...(e.record ? store.VENDOR_FIELDS.map((f) => e.record[f]) : [])].some((v) => v.toLowerCase().includes(q)));
-  $('#vendor-pane').innerHTML = shown.map((e) => `
-    <button class="vendor${e.key === view.vendorKey ? ' active' : ''}${e.record ? '' : ' no-details'}"
-      data-vendor="${esc(e.key)}" aria-pressed="${e.key === view.vendorKey}">
-      <span>${esc(e.name)}</span><b>${fmtQty(e.count)}</b>
-    </button>`).join('') ||
-    (q ? '<p class="pane-empty">No matches</p>' : '');
+  const pane = $('#vendor-pane');
+  pane.innerHTML = (entry ? '' : '<option value="">New vendor</option>') + entries.map((e) =>
+    `<option value="${esc(e.key)}">${esc(e.name)} (${fmtQty(e.count)})${e.record ? '' : ' – no details'}</option>`).join('');
+  pane.value = entry ? entry.key : '';
 
   $('#vendor-heading').textContent = !entry ? 'New vendor'
     : `${entry.name} · ${plural(entry.count, 'item')}${entry.record ? '' : ' · no details saved yet'}`;
@@ -416,12 +413,11 @@ function selectVendor(key) {
 
 vendorForm.addEventListener('input', () => { vendorDirty = true; });
 
-$('#vendor-pane').addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-vendor]');
-  if (btn && selectVendor(btn.dataset.vendor)) window.scrollTo(0, 0);
+$('#vendor-pane').addEventListener('change', (e) => {
+  const key = e.target.value;
+  if (key && selectVendor(key)) window.scrollTo(0, 0);
+  else renderVendors(); // refused (unsaved edits): show the current vendor again
 });
-
-$('#vendor-search').addEventListener('input', renderVendors);
 
 vendorForm.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1005,10 +1001,8 @@ function onListClick(e) {
   $(sel).addEventListener('click', onListClick));
 
 [['#inventory-vendors', 'inventoryVendor'], ['#history-vendors', 'historyVendor']].forEach(([sel, key]) =>
-  $(sel).addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-vendor]');
-    if (!btn) return;
-    view[key] = btn.dataset.vendor;
+  $(sel).addEventListener('change', (e) => {
+    view[key] = e.target.value;
     render();
     window.scrollTo(0, 0);
   }));

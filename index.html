@@ -28,9 +28,11 @@
   </header>
 
   <main>
-    <section id="view-inventory" class="view split active" aria-label="Inventory">
-      <nav id="inventory-vendors" class="vendor-pane" aria-label="Vendors"></nav>
+    <section id="view-inventory" class="view active" aria-label="Inventory">
       <div class="pane">
+        <div class="toolbar">
+          <select id="inventory-vendors" class="vendor-select" aria-label="Vendor"></select>
+        </div>
         <div class="toolbar">
           <div class="search-box">
             <input id="search" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
@@ -38,6 +40,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
             </button>
           </div>
+        </div>
+        <div class="toolbar">
           <select id="category-filter" aria-label="Category"></select>
           <select id="sort-by" aria-label="Sort by">
             <option value="name1">Sort: Name1</option>
@@ -60,19 +64,20 @@
       </div>
     </section>
 
-    <section id="view-history" class="view split" aria-label="Order History">
-      <nav id="history-vendors" class="vendor-pane" aria-label="Vendors"></nav>
+    <section id="view-history" class="view" aria-label="Order History">
       <div class="pane">
+        <div class="toolbar">
+          <select id="history-vendors" class="vendor-select" aria-label="Vendor"></select>
+        </div>
         <h2 id="history-heading" class="pane-title"></h2>
         <ul id="history-list" class="list"></ul>
       </div>
     </section>
 
-    <section id="view-vendors" class="view split" aria-label="Vendors">
-      <nav id="vendor-pane" class="vendor-pane" aria-label="Vendors"></nav>
+    <section id="view-vendors" class="view" aria-label="Vendors">
       <div class="pane">
         <div class="toolbar">
-          <input id="vendor-search" type="search" placeholder="Search vendors" autocomplete="off" enterkeyhint="search">
+          <select id="vendor-pane" class="vendor-select" aria-label="Vendor"></select>
         </div>
         <h2 id="vendor-heading" class="pane-title"></h2>
         <form id="vendor-form" class="form-card">
