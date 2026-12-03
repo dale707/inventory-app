@@ -270,7 +270,7 @@ dialog select {
 
 /* Inventory rows: larger photo, Name1 wraps in full, ID at the bottom, Add / stepper below */
 .inv-row { align-items: flex-start; padding: 10px 12px; }
-.inv-row .thumb { width: 72px; height: 72px; }
+.inv-row .thumb { width: 136px; height: 102px; }
 .row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .inv-row .row-title { white-space: normal; overflow-wrap: anywhere; }
 .row-code { margin-top: 2px; }
