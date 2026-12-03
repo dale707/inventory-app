@@ -150,7 +150,11 @@
 
   <dialog id="item-dialog">
     <form id="item-form">
-      <h2 id="item-dialog-title">Add Item</h2>
+      <div class="dialog-head">
+        <h2 id="item-dialog-title">Add Item</h2>
+        <button type="button" id="btn-cancel-item" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
       <div class="photo-field">
         <button type="button" id="photo-preview" class="photo-preview" aria-label="Choose photo">
           <img alt="" hidden>
@@ -184,9 +188,7 @@
       <div class="dialog-actions">
         <button type="button" id="btn-delete-item" class="btn danger">Delete</button>
         <button type="button" id="btn-copy-item" class="btn">Copy to vendor</button>
-        <span class="spacer"></span>
-        <button type="button" id="btn-cancel-item" class="btn">Cancel</button>
-        <button type="submit" class="btn primary">Save</button>
+        <button type="button" id="btn-copy-new" class="btn">Copy as new</button>
       </div>
     </form>
   </dialog>

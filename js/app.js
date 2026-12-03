@@ -596,6 +596,7 @@ async function openItemDialog(id) {
   $('#item-dialog-title').textContent = item ? 'Edit Item' : 'Add Item';
   $('#btn-delete-item').hidden = !item;
   $('#btn-copy-item').hidden = !item;
+  $('#btn-copy-new').hidden = !item;
   const v = view.inventoryVendor;
   const defaults = { orderUnit: store.DEFAULT_ORDER_UNIT, vendor: v !== ALL && v !== NONE ? v : '' };
   for (const field of store.ITEM_FIELDS) {
@@ -710,6 +711,32 @@ $('#btn-delete-item').addEventListener('click', () => {
     itemDialog.close();
     toast('Item deleted');
   }
+});
+
+// "Copy as new": turns the open dialog into an unsaved new item with the same fields and
+// photo, but a fresh ID (assigned on Save) and no barcode.
+$('#btn-copy-new').addEventListener('click', async () => {
+  const item = store.getItem(editingId);
+  if (!item) return;
+  if (!photo.blob && !photo.removed && item.img) {
+    try {
+      const blob = await images.getImage(item.id);
+      if (blob) {
+        photo.blob = blob;
+        photo.tempUrl = URL.createObjectURL(blob);
+      }
+    } catch { /* the copy just starts without a photo */ }
+  }
+  editingId = null;
+  const f = itemForm.elements;
+  f.code.value = '';
+  f.code.placeholder = `Auto: ${store.peekNextCode()}`;
+  f.barcode.value = '';
+  $('#item-dialog-title').textContent = 'New Item (copy)';
+  for (const sel of ['#btn-delete-item', '#btn-copy-item', '#btn-copy-new']) $(sel).hidden = true;
+  showPhoto(photo.tempUrl);
+  itemForm.scrollIntoView({ block: 'start' });
+  toast('Copied as a new item. Tap Save to keep it.');
 });
 
 // ---------- Copy item to another vendor ----------

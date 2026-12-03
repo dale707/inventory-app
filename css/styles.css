@@ -276,6 +276,17 @@ dialog select {
 .row-code { margin-top: 2px; }
 .row-foot { display: flex; justify-content: flex-end; }
 
+/* Item dialog: title with Cancel/Save on the top right, kept in view while scrolling */
+.dialog-head {
+  position: sticky; top: -20px; z-index: 1; display: flex; align-items: center; gap: 8px;
+  margin: -20px -20px 12px; padding: 20px 20px 8px; background: var(--surface);
+}
+.dialog-head h2 { flex: 1; min-width: 0; margin: 0; }
+/* Larger, landscape photo in the item dialog */
+.photo-field .photo-preview { width: 148px; height: 111px; }
+.photo-buttons { flex: 1; min-width: 0; }
+.photo-buttons .btn { max-width: 100%; padding: 0 10px; white-space: nowrap; }
+
 /* Photo picker in the item dialog */
 .photo-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 @media (max-width: 699px) {
