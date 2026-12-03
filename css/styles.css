@@ -320,3 +320,7 @@ dialog label.check input { width: 22px; height: 22px; margin: 0; padding: 0; acc
 .option-list .empty { padding: 16px 0; justify-content: center; }
 .option-add { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
 .option-add input { margin: 0; }
+
+/* Selected tab: smaller names that wrap instead of being cut off */
+#selected-list .row-title { font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
+#selected-list .row-sub { font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
